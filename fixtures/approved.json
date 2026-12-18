@@ -1,0 +1,11 @@
+{
+  "schema": "bosai.verify.approved-reference.v0",
+  "reference": "archive-intake-illustration",
+  "action": {
+    "schema": "bosai.verify.action.v0",
+    "operation": "archive-review",
+    "target": "validation/box-017",
+    "artifact": "sample-record",
+    "artifact_sha256": "143e81bca595a09033e60715d38a76aedeff0dcdd2be13a9cb3935a08803dcf3"
+  }
+}

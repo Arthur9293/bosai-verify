@@ -1,0 +1,41 @@
+# BOSAI Verify
+
+Compare a proposed action with an approved reference, see exactly what changed, and verify the receipt offline. This tool compares documents. It never authorizes or executes an action.
+
+Comparez l’action proposée à la référence approuvée, voyez précisément ce qui a changé et vérifiez le reçu hors ligne. Cet outil compare des documents : il n’autorise ni n’exécute d’action.
+
+## Quick start / Démarrage
+
+Use an existing Python 3 interpreter and open a terminal in this directory. No installation, account, model, key, or network is needed. The included reference hash is for the synthetic example only.
+
+First, make the CLI show the target mismatch and save its receipt. Exit code 2 is expected for this example:
+
+```sh
+PIN=$(awk '{print $1; exit}' fixtures/DEMO-REFERENCE.sha256)
+python3 -B bosai_verify.py compare --approved fixtures/approved.json --approved-sha256 "$PIN" --proposed fixtures/proposed-mismatch.json > receipt.json
+```
+
+Then verify the receipt by recomputing it from the same reference and proposal:
+
+```sh
+python3 -B bosai_verify.py verify --approved fixtures/approved.json --approved-sha256 "$PIN" --proposed fixtures/proposed-mismatch.json --receipt receipt.json
+```
+
+The expected result is verification success with decision `MISMATCH`, reference `archive-intake-illustration` and `execution_authorized: false`. In the first receipt, the `target` field changes from `validation/box-017` to `live/box-017`. Repeat the two steps with `fixtures/proposed-match.json` in both commands to see `MATCH`. Neither result authorizes execution.
+
+La première commande indique l’écart de cible et écrit le reçu ; le code de sortie 2 est attendu. La seconde valide les octets du reçu par recalcul, mais son verdict reste `MISMATCH`. Un reçu valide peut attester un écart.
+
+## Exit codes / Codes de sortie
+
+| Command | 0 | 2 | 3 |
+| --- | --- | --- | --- |
+| compare | MATCH | MISMATCH | UNVERIFIED |
+| verify | Receipt reproduced; inspect the decision | Invalid CLI arguments | UNVERIFIED |
+
+Invalid arguments use the interpreter’s argparse convention (exit 2) and produce no receipt.
+
+## What this proves / Limites
+
+For a real workflow, obtain the approved file’s SHA‑256 from a separate trusted source, not from whoever supplied the proposal. This tool does not verify approver identity, sign approvals, check revocation, attest the actual artifact bytes, or enforce policy on an external executor. Receipts copy the fields they compare; treat those fields and the resulting receipts with the same confidentiality. There are no model or network calls and no execution adapter.
+
+See [receipt format](receipt.schema.json), [verification notes](VERIFY.md), [license](LICENSE) and [notice](NOTICE).

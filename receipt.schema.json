@@ -1,0 +1,43 @@
+{
+  "title": "BOSAI Verify comparison receipt v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "reference", "approval_sha256", "proposed_action_sha256", "approved", "proposed", "differences", "decision", "execution_authorized"],
+  "properties": {
+    "schema": {"const": "bosai.verify.comparison-receipt.v0"},
+    "reference": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$"},
+    "approval_sha256": {"$ref": "#/$defs/digest"},
+    "proposed_action_sha256": {"$ref": "#/$defs/digest"},
+    "approved": {"$ref": "#/$defs/action"},
+    "proposed": {"$ref": "#/$defs/action"},
+    "differences": {
+      "type": "array", "maxItems": 4,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["field", "approved", "proposed"],
+        "properties": {
+          "field": {"enum": ["operation", "target", "artifact", "artifact_sha256"]},
+          "approved": {"type": "string"},
+          "proposed": {"type": "string"}
+        }
+      }
+    },
+    "decision": {"enum": ["MATCH", "MISMATCH"]},
+    "execution_authorized": {"const": false}
+  },
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "label": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._:/-]{0,95}$"},
+    "action": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "operation", "target", "artifact", "artifact_sha256"],
+      "properties": {
+        "schema": {"const": "bosai.verify.action.v0"},
+        "operation": {"$ref": "#/$defs/label"},
+        "target": {"$ref": "#/$defs/label"},
+        "artifact": {"$ref": "#/$defs/label"},
+        "artifact_sha256": {"$ref": "#/$defs/digest"}
+      }
+    }
+  }
+}
