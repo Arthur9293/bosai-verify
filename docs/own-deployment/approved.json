@@ -1,0 +1,11 @@
+{
+  "schema": "bosai.verify.approved-reference.v0",
+  "reference": "synthetic-deployment-17",
+  "action": {
+    "schema": "bosai.verify.action.v0",
+    "operation": "deploy",
+    "target": "staging/service-a",
+    "artifact": "service-a-build-17",
+    "artifact_sha256": "143e81bca595a09033e60715d38a76aedeff0dcdd2be13a9cb3935a08803dcf3"
+  }
+}

@@ -9,6 +9,8 @@ Comparez l’action proposée à la référence approuvée, voyez précisément 
 - **[Try the browser demo (EN)](https://bosai-verify.a-zeuknguetsa.chatgpt.site/en) · [Essayer la démo (FR)](https://bosai-verify.a-zeuknguetsa.chatgpt.site/)**. No account or terminal. The page shows an already verified synthetic example; it does not rerun the CLI. Sans compte ni Terminal : la page montre un exemple factice déjà vérifié ; elle ne relance pas la CLI.
 - **[Reproduce locally with Python / Reproduire localement avec Python](#quick-start--démarrage)**. Use the included example files to compute and verify the receipt yourself. Recalculez et vérifiez le reçu avec les fichiers d’exemple fournis.
 
+- **[Test your own deployment target / Tester un écart sur votre déploiement](docs/own-deployment/README.md)**. Compare a match, a target change, and an altered reference locally. Comparez les trois cas, sans déployer.
+
 **Expected / Attendu:** Target mismatch → receipt verified → no action authorized.
 Écart de cible → reçu vérifié → aucune action autorisée.
 
