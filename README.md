@@ -34,6 +34,18 @@ La première commande indique l’écart de cible et écrit le reçu ; le code d
 
 Invalid arguments use the interpreter’s argparse convention (exit 2) and produce no receipt.
 
+## Replay the local tests / Rejouer les tests locaux
+
+Use an existing Python 3 interpreter from the repository root:
+
+```sh
+python3 -B -m unittest discover -s tests -v
+```
+
+The tests use only the included synthetic examples and isolated temporary files. They exercise the command-line entry point, including changed targets, missing or altered evidence, and deterministic receipts. No account, external dependency, model or network is needed. A passing run verifies the comparison behavior, not an external effect or an execution gate.
+
+Les tests utilisent uniquement les exemples factices inclus et des fichiers temporaires isolés. Ils vérifient la comparaison et les reçus, pas l’exécution ni le blocage d’une action réelle.
+
 ## What this proves / Limites
 
 For a real workflow, obtain the approved file’s SHA‑256 from a separate trusted source, not from whoever supplied the proposal. This tool does not verify approver identity, sign approvals, check revocation, attest the actual artifact bytes, or enforce policy on an external executor. Receipts copy the fields they compare; treat those fields and the resulting receipts with the same confidentiality. There are no model or network calls and no execution adapter.
