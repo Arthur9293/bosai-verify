@@ -14,6 +14,12 @@ Comparez l’action proposée à la référence approuvée, voyez précisément 
 **Expected / Attendu:** Target mismatch → receipt verified → no action authorized.
 Écart de cible → reçu vérifié → aucune action autorisée.
 
+## Use your own files in a browser / Tester vos fichiers dans un navigateur
+
+From the repository root, run `python3 -B tools/local-ui/verify_local.py`. Open the printed `127.0.0.1` address, then choose the approved and proposed JSON files. Use the [existing templates](docs/own-deployment/README.md) and supply the SHA-256 fingerprint of the exact approved file from a trusted source. The UI uses the same verifier as the CLI; download the receipt if needed. No external service or deployment is involved. Stop the local process with Ctrl+C.
+
+Depuis la racine du dépôt, lancez `python3 -B tools/local-ui/verify_local.py` et ouvrez l’adresse locale affichée. Sélectionnez les deux fichiers JSON et saisissez l’empreinte obtenue par un canal de confiance. La comparaison et le reçu restent sur votre machine. Arrêtez le processus avec Ctrl+C.
+
 ## Quick start / Démarrage
 
 Use an existing Python 3 interpreter and open a terminal in this directory. No installation, account, model, key, or network is needed. The included reference hash is for the synthetic example only.

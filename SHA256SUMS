@@ -1,6 +1,6 @@
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSE
 2c1b7c207c852ce75d01630c512b3eed50d53eb31fd5129d69180b939605e99b  ./NOTICE
-7e3dd38cf756cda50fe7f46283d6e4c1998ef13ddb04325a323bf7eba757dc7b  ./README.md
+0f3c768c70f8359903aac611a18b44adc8755cdea8a49615ab692eba604dfcc3  ./README.md
 9a29994f91b7b9bd0d5cf13d2da5cfa358af4b7db226338309ddca171d6f379c  ./VERIFY.md
 3860865e835e9489e2ce8a62e89ea6d46121dab4bc4dfb81435fc7bea417edf0  ./bosai_verify.py
 bf06a4cf75ecbb57041f1e75cb63b8ff14779a93b6ea85dace459862a6768228  ./fixtures/DEMO-REFERENCE.sha256
@@ -13,3 +13,6 @@ a8ee8d0106cf1a4526b8519ce64a7e3002fe4fb6956339b780e5f3bd01439bb9  ./tests/test_c
 ccdeaf6546f16ae3b23d916f57bcdcf0f57aca2fa77fe4b93827dc9dd9e72b24  ./docs/own-deployment/README.md
 ad1787699c3f9482c5caa8f31bba6bbb308f8bb232490b6da39b41ca67a3ef78  ./docs/own-deployment/approved.json
 8ef97797911f786372eaf4d25da149a76830571fa5ad0043745dd5a2cf57d9c5  ./docs/own-deployment/proposed.json
+662756915aeb2d948b014882f9fc1ddcdfacf7341d8887f85327ef4168548957  ./tools/local-ui/index.html
+68b2a73fbcaaaf948f4fce460ce7192a45d31b7603e1d7b7935e6d81897658b7  ./tools/local-ui/test_local_ui.py
+c4c3f1c5b68b64918d5ca99c49ba7f31fa773b67f642a70b0f27dec23ed5c7dc  ./tools/local-ui/verify_local.py

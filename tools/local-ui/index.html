@@ -1,0 +1,48 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="local-token" content="LOCAL_TOKEN_PLACEHOLDER">
+<title>BOSAI Verify | Fichiers locaux</title><style>
+*{box-sizing:border-box}body{background:#0b1522;color:#edf6ff;font:16px/1.5 system-ui;margin:0}main{max-width:760px;margin:auto;padding:clamp(18px,5vw,45px)}header{display:flex;justify-content:space-between;align-items:center;color:#a6f1db}h1{font-size:clamp(32px,6vw,52px);line-height:1.04}p{color:#b9c9dc}label{display:block;font-weight:650;margin-top:16px}input,button{color:inherit;background:#182b3f;border:1px solid #5b778e;border-radius:8px;font:inherit;min-height:44px;padding:8px}input{display:block;width:100%;margin-top:5px}button{margin:8px 8px 4px 0;cursor:pointer}button:disabled{opacity:.55;cursor:default}#run{background:#a6f1db;color:#0b1522;font-weight:750}section{border:1px solid #344d64;background:#111f30;border-radius:14px;padding:16px;margin-top:16px}pre{overflow-wrap:anywhere;white-space:pre-wrap;max-height:300px;overflow:auto}#verdict{font-weight:bold;font-family:ui-monospace,monospace;color:#a6f1db}:focus-visible{outline:2px solid #a6f1db;outline-offset:3px}
+</style><main><header><strong>BOSAI VERIFY · LOCAL</strong><button type="button" id="lang">EN</button></header><h1 id="title"></h1><p id="intro"></p>
+<section><button type="button" id="sample"></button><p id="inputs"></p>
+<label><span id="aLabel"></span><input id="a" type="file" accept=".json,application/json"></label>
+<label><span id="pLabel"></span><input id="p" type="file" accept=".json,application/json"></label>
+<label><span id="pinLabel"></span><input id="pin" inputmode="text" spellcheck="false" autocomplete="off" maxlength="64"></label>
+<p id="trust"></p><button id="run" type="button"></button></section>
+<section aria-live="polite"><div id="verdict"></div><p id="reason"></p><pre id="diff" hidden></pre><button id="save" type="button" hidden></button></section><p id="foot"></p></main>
+<script>
+const $=id=>document.getElementById(id), token=document.querySelector('[name=local-token]').content;
+const w={
+fr:{title:"Vérifier vos propres fichiers",intro:"La page tourne sur votre ordinateur. Les fichiers ne sont pas envoyés à BOSAI.",sample:"Charger un exemple factice",custom:"Vos fichiers locaux",sampleActive:"Exemple factice chargé",aLabel:"Référence approuvée (JSON)",pLabel:"Action proposée (JSON)",pinLabel:"Empreinte SHA-256 de la référence (64 caractères)",trust:"Pour vos fichiers, récupérez l’empreinte par le canal qui a approuvé la référence. La page ne la génère pas à votre place.",run:"Comparer ces fichiers",save:"Télécharger le reçu JSON",idle:"Choisissez vos fichiers ou chargez l’exemple.",busy:"Comparaison locale en cours…",match:"Les actions correspondent.",mismatch:"Les actions diffèrent. Voici les champs concernés :",unverified:"La référence ou la proposition n’a pas pu être vérifiée.",error:"Sélectionnez deux JSON valides et saisissez une empreinte de 64 caractères.",service:"La comparaison locale a échoué. Vérifiez que le Terminal est toujours ouvert.",foot:"Ce test ne se connecte ni à votre infrastructure ni à un service externe. Il n’autorise et ne lance aucune action."},
+en:{title:"Verify your own files",intro:"This page runs on your computer. Your files are not sent to BOSAI.",sample:"Load synthetic example",custom:"Your local files",sampleActive:"Synthetic example loaded",aLabel:"Approved reference (JSON)",pLabel:"Proposed action (JSON)",pinLabel:"Reference SHA-256 fingerprint (64 characters)",trust:"For your files, obtain the fingerprint through the channel that approved the reference. This page does not generate it for you.",run:"Compare these files",save:"Download JSON receipt",idle:"Choose two files or load the example.",busy:"Comparing locally…",match:"The actions match.",mismatch:"The actions differ. Here are the fields that changed:",unverified:"The reference or the proposal could not be verified.",error:"Choose two valid JSON files and enter a 64-character fingerprint.",service:"Local comparison failed. Check that the Terminal is still running.",foot:"This test does not connect to your infrastructure or any external service. It never authorizes or runs an action."}};
+let locale="fr", example=null, output=null, raw=null, status="idle", serial=0;
+function render(){
+ const t=w[locale];document.documentElement.lang=locale;$("lang").textContent=locale==="fr"?"EN":"FR";
+ for(const k of ["title","intro","sample","aLabel","pLabel","pinLabel","trust","run","save","foot"])$(k).textContent=t[k];
+ $("inputs").textContent=t[example?"sampleActive":"custom"];
+ $("verdict").textContent=output?.decision??"";
+ $("reason").textContent=t[status]+(output?.reason?" ("+output.reason+")":"");
+ $("save").hidden=!raw;
+ const lines=(output?.differences??[]).map(d=>d.field+": "+d.approved+" → "+d.proposed);
+ $("diff").textContent=lines.join("\n");$("diff").hidden=lines.length===0;
+}
+function clear(){serial++;output=null;raw=null;status="idle";}
+function resetFiles(){if(example){example=null;$("pin").value="";}clear();render();}
+for(const n of ["a","p"])$(n).addEventListener("change",resetFiles);
+$("pin").addEventListener("input",()=>{clear();render();});
+$("lang").addEventListener("click",()=>{locale=locale==="fr"?"en":"fr";render();});
+async function post(path,body){return fetch(path,{method:"POST",headers:{"Content-Type":"application/json","X-Local-Session":token},credentials:"omit",body:JSON.stringify(body)});}
+$("sample").addEventListener("click",async()=>{clear();const run=serial;try{
+ const res=await post("/example",{});if(!res.ok)throw Error();
+ const data=await res.json();if(run!==serial)return;example=data;$("a").value="";$("p").value="";$("pin").value=data.pin;
+ }catch{if(run===serial)status="service";}render();});
+async function b64(f){const data=new Uint8Array(await f.arrayBuffer());let str="";for(let i=0;i<data.length;i+=8192)str+=String.fromCharCode(...data.slice(i,i+8192));return btoa(str);}
+$("run").addEventListener("click",async()=>{clear();const run=serial; const pin=$("pin").value.trim().toLowerCase(),fa=$("a").files[0],fp=$("p").files[0],sample=example;
+ if(!/^[a-f0-9]{64}$/.test(pin)||(!sample&&(!fa||!fp||fa.size===0||fp.size===0||fa.size>16384||fp.size>16384))){status="error";render();return;}
+ status="busy";render();
+ try{const approved=sample?sample.approved:await b64(fa),proposed=sample?sample.proposed:await b64(fp);
+ const res=await post("/verify",{approved,proposed,pin});const text=await res.text();const data=JSON.parse(text);if(run!==serial)return;
+ if(res.ok&&(data.decision==="MATCH"||data.decision==="MISMATCH")&&data.execution_authorized===false){raw=text;output=data;status=data.decision.toLowerCase();}
+ else if(data.decision==="UNVERIFIED"){output=data;status="unverified";}else{status="service";}
+ }catch{if(run===serial)status="service";}if(run===serial)render();});
+$("save").addEventListener("click",()=>{if(!raw)return;const url=URL.createObjectURL(new Blob([raw],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="bosai-verify-receipt.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);});
+render();
+</script></html>
