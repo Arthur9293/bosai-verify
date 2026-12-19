@@ -1,0 +1,42 @@
+name: Test feedback / Retour de test
+description: Report where you got stuck or what worked when trying BOSAI Verify.
+title: '[Test feedback] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Use synthetic examples only. Do not share real approved/proposed JSON, receipts, credentials, private URLs or customer data. Do not disclose security-sensitive details here.
+
+        Ce ticket est public. Utilisez uniquement des exemples factices. Ne partagez aucun JSON approuvé/proposé réel, reçu, identifiant, lien privé ou donnée client. Ne divulguez pas ici de détail sensible lié à la sécurité.
+  - type: dropdown
+    id: route
+    attributes:
+      label: What did you try? / Quel parcours avez-vous essayé ?
+      options:
+        - Public demo / Démo publique
+        - Local CLI / Ligne de commande locale
+        - Local browser UI / Interface web locale
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and environment / Version et environnement
+      description: Release or commit, operating system, and Python or browser version if known.
+      placeholder: v0.1.0, macOS, Python 3.14
+    validations:
+      required: false
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened? / Qu’est-il arrivé ?
+      description: Give the step, what you expected and what you saw. If everything worked, tell us whether you could reproduce the receipt and where you hesitated, if anywhere.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public posting / Publication publique
+      options:
+        - label: I have removed all private or sensitive material. / J’ai retiré tout contenu privé ou sensible.
+          required: true

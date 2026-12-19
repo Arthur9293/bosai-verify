@@ -1,6 +1,6 @@
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSE
 2c1b7c207c852ce75d01630c512b3eed50d53eb31fd5129d69180b939605e99b  ./NOTICE
-6fcb31e6095721dee495d40339e712fbf052e8951081b578a88e4676fabc4db9  ./README.md
+c25ee72ad43e08836e8dfccf3c0d413b0f1e61677be19d07b87ae40a9743ad60  ./README.md
 9a29994f91b7b9bd0d5cf13d2da5cfa358af4b7db226338309ddca171d6f379c  ./VERIFY.md
 c27a541adbdf7ab1a716c1134fd08edeba4ca1b798b2bf123e09589d2d6ae5fa  ./bosai_verify.py
 bf06a4cf75ecbb57041f1e75cb63b8ff14779a93b6ea85dace459862a6768228  ./fixtures/DEMO-REFERENCE.sha256
@@ -21,3 +21,4 @@ c4c3f1c5b68b64918d5ca99c49ba7f31fa773b67f642a70b0f27dec23ed5c7dc  ./tools/local-
 f28f7d314c0d443350f5f0a09c560edf9a23bdd63d84bffa720ecb5845cb9af7  ./docs/first-real-use/approved.json
 25436d1e4483f14f7d72d272c6364cc41f9a50496903a0a3f9cc20510994ada2  ./docs/first-real-use/proposed.json
 57eba2df14a633ee8d99e60c5b1a669fc392bfa504fdf1b72ae2e8a3b9604eba  ./docs/first-real-use/receipt.json
+5dd4f3564af214459be90788f1b987be1cd883136de1737fc0a6de2fdf7ea761  ./.github/ISSUE_TEMPLATE/test-feedback.yml

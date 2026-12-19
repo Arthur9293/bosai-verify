@@ -111,6 +111,10 @@ The tests use only the included synthetic examples and isolated temporary files.
 
 Les tests utilisent uniquement les exemples factices inclus et des fichiers temporaires isolés. Ils vérifient la comparaison et les reçus, pas l’exécution ni le blocage d’une action réelle.
 
+## Share test feedback / Partager un retour de test
+
+[Tell us where you got stuck or what worked / Dites-nous où vous avez hésité ou ce qui a fonctionné](https://github.com/Arthur9293/bosai-verify/issues/new?template=test-feedback.yml). This GitHub issue is public and requires sign-in; keep real files and receipts on your machine. Ce ticket GitHub est public et nécessite une connexion ; gardez les fichiers et reçus réels sur votre machine.
+
 ## What this proves / Limites
 
 For a real workflow, obtain the approved file’s SHA‑256 from a separate trusted source, not from whoever supplied the proposal. This tool does not verify approver identity, sign approvals, check revocation, attest the actual artifact bytes, or enforce policy on an external executor. Receipts copy the fields they compare; treat those fields and the resulting receipts with the same confidentiality. There are no model or network calls and no execution adapter.
