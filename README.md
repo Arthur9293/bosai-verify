@@ -111,6 +111,12 @@ The tests use only the included synthetic examples and isolated temporary files.
 
 Les tests utilisent uniquement les exemples factices inclus et des fichiers temporaires isolés. Ils vérifient la comparaison et les reçus, pas l’exécution ni le blocage d’une action réelle.
 
+### Automated check / Contrôle automatique
+
+The [read-only GitHub Actions workflow](https://github.com/Arthur9293/bosai-verify/actions/workflows/verify-read-only.yml) checks the checksum manifest, runs the existing tests, and recomputes the published first-real-use receipt on pull requests targeting `main`. A passing check does not authorize an action.
+
+Le [workflow GitHub Actions en lecture seule](https://github.com/Arthur9293/bosai-verify/actions/workflows/verify-read-only.yml) contrôle le manifeste d’empreintes, les tests existants et le recalcul du reçu de premier usage réel pour les pull requests vers `main`. Un contrôle réussi n’autorise aucune action.
+
 ## Share test feedback / Partager un retour de test
 
 [Tell us where you got stuck or what worked / Dites-nous où vous avez hésité ou ce qui a fonctionné](https://github.com/Arthur9293/bosai-verify/issues/new?template=test-feedback.yml). This GitHub issue is public and requires sign-in; keep real files and receipts on your machine. Ce ticket GitHub est public et nécessite une connexion ; gardez les fichiers et reçus réels sur votre machine.
