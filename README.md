@@ -74,6 +74,15 @@ Use an existing Python 3 interpreter from the repository root:
 python3 -B -m unittest discover -s tests -v
 ```
 
+To also check the localhost interface and verify that the terminal gives the same explanations and recommendations in English and French, run both standalone tests. The first uses Python 3; the second uses Node.js and Python 3, with no npm install. These tests are separate from the public site checks.
+
+Pour tester aussi l’interface locale et vérifier que le terminal donne les mêmes explications et recommandations en français et en anglais, lancez ces deux tests séparés. Le premier utilise Python 3 ; le second utilise Node.js et Python 3, sans installation npm. Ils ne testent pas le site public.
+
+```sh
+python3 -B tools/local-ui/test_local_ui.py
+node tools/local-ui/test_explanation.cjs
+```
+
 The tests use only the included synthetic examples and isolated temporary files. They exercise the command-line entry point, including changed targets, missing or altered evidence, and deterministic receipts. No account, external dependency, model or network is needed. A passing run verifies the comparison behavior, not an external effect or an execution gate.
 
 Les tests utilisent uniquement les exemples factices inclus et des fichiers temporaires isolés. Ils vérifient la comparaison et les reçus, pas l’exécution ni le blocage d’une action réelle.
