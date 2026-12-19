@@ -61,9 +61,22 @@ python3 -B bosai_verify.py compare --approved "$WORK/approved-altered.json" --ap
 
 ## Use your own files / Passer à vos fichiers
 
-- Keep the two JSON structures. Put the approved operation, target, artifact name and declared SHA‑256 in the reference; put what is actually proposed in the other file. Gardez les deux structures : décrivez d’un côté l’action approuvée, de l’autre l’action proposée.
-- Use the SHA‑256 of the **original approved JSON file**, obtained separately from a trusted approval source, not a hash supplied by the proposer or recalculated from an altered reference. Cette empreinte porte sur le fichier JSON approuvé, pas sur l’artefact : les deux empreintes ont des rôles différents.
-- Verify neither identifies the approver nor checks artifact bytes, and never authorizes or blocks a deployment. Verify ne prouve ni l’identité de l’approbateur ni les octets réels de l’artefact. Il ne bloque ni n’autorise aucun déploiement. Gardez fichiers et reçus sensibles en local.
+| Input / Entrée | What it contains / Contenu |
+| --- | --- |
+| [`approved.json`](approved.json) · `--approved` | An approved-reference object (`schema`, `reference`) wrapping an `action` object. / Un objet de référence approuvée (`schema`, `reference`) qui contient l’objet `action`. |
+| [`proposed.json`](proposed.json) · `--proposed` | The proposed action directly, with no wrapper. / L’action proposée directement, sans objet englobant. |
+| `--approved-sha256` | SHA‑256 of the **original approved JSON file**, obtained separately from a trusted approval source. / SHA‑256 du **fichier JSON approuvé d’origine**, obtenu séparément auprès d’une source d’approbation de confiance. |
+
+Both actions declare an `artifact_sha256`. That is not the approved file’s fingerprint. Do not derive the trusted fingerprint from the received proposal or from a reformatted copy of the approved file. / Les deux actions déclarent un `artifact_sha256`. Ce n’est pas l’empreinte du fichier approuvé. Ne calculez pas l’empreinte de confiance à partir de la proposition reçue ni d’une copie reformatée du fichier approuvé.
+
+From the repo root, try the fictional pair below. For your own files, replace both paths **and** the demo fingerprint. / Depuis la racine du dépôt, essayez cette paire fictive. Pour vos fichiers, remplacez les deux chemins **et** l’empreinte de démo.
+
+```sh
+PIN=ad1787699c3f9482c5caa8f31bba6bbb308f8bb232490b6da39b41ca67a3ef78
+python3 -B bosai_verify.py compare --approved docs/own-deployment/approved.json --approved-sha256 "$PIN" --proposed docs/own-deployment/proposed.json
+```
+
+**Expected / Attendu:** `MATCH`, `execution_authorized: false`. Verify checks neither the approver’s identity nor the actual artifact bytes. It neither authorizes nor blocks deployment. / Verify ne vérifie ni l’identité de l’approbateur ni les octets réels de l’artefact. Il ne bloque ni n’autorise un déploiement. Gardez les fichiers et reçus sensibles en local.
 
 **You found a mismatch. Where would it need to stop in your pipeline?**  
 **Vous avez repéré l’écart. Où faudrait-il l’arrêter dans votre pipeline ?**
