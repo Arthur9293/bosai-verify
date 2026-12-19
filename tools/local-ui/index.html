@@ -7,7 +7,7 @@
 <label><span id="pLabel"></span><input id="p" type="file" accept=".json,application/json"></label>
 <label><span id="pinLabel"></span><input id="pin" inputmode="text" spellcheck="false" autocomplete="off" maxlength="64"></label>
 <p id="trust"></p><button id="run" type="button"></button></section>
-<section aria-live="polite"><div id="verdict"></div><p id="reason"></p><pre id="diff" hidden></pre><button id="save" type="button" hidden></button></section><p id="foot"></p></main>
+<section aria-live="polite"><div id="verdict"></div><p id="reason"></p><pre id="diff" hidden></pre><details id="explain" hidden><summary id="explainTitle"></summary><dl><dt id="basisTitle"></dt><dd id="basisValue"></dd><dt id="reasonTitle"></dt><dd id="reasonValue"></dd><dt id="nextTitle"></dt><dd id="nextValue"></dd><dt id="limitTitle"></dt><dd id="limitValue"></dd><dt id="replayTitle"></dt><dd id="replayValue"></dd></dl><button id="reviewSave" type="button"></button></details><button id="save" type="button" hidden></button></section><p id="foot"></p></main>
 <script>
 const $=id=>document.getElementById(id), token=document.querySelector('[name=local-token]').content;
 const w={
@@ -22,7 +22,7 @@ function render(){
  $("reason").textContent=t[status]+(output?.reason?" ("+output.reason+")":"");
  $("save").hidden=!raw;
  const lines=(output?.differences??[]).map(d=>d.field+": "+d.approved+" → "+d.proposed);
- $("diff").textContent=lines.join("\n");$("diff").hidden=lines.length===0;
+ $("diff").textContent=lines.join("\n");$("diff").hidden=lines.length===0;showExplanation();
 }
 function clear(){serial++;output=null;raw=null;status="idle";}
 function resetFiles(){if(example){example=null;$("pin").value="";}clear();render();}
@@ -44,5 +44,49 @@ $("run").addEventListener("click",async()=>{clear();const run=serial; const pin=
  else if(data.decision==="UNVERIFIED"){output=data;status="unverified";}else{status="service";}
  }catch{if(run===serial)status="service";}if(run===serial)render();});
 $("save").addEventListener("click",()=>{if(!raw)return;const url=URL.createObjectURL(new Blob([raw],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="bosai-verify-receipt.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);});
+function explainResult(e) {
+ if(!e || e.execution_authorized!==false) return null;
+ const fields=Array.isArray(e.differences)?e.differences.map(d=>d.field):[];
+ const code=e.decision==="MATCH" && fields.length===0?"MATCH_NO_AUTHORIZATION":
+ e.decision==="MISMATCH" && fields.length===1 && fields[0]==="target"?"TARGET_CHANGED":
+ e.decision==="MISMATCH" && fields.length?"ACTION_CHANGED":
+ e.decision==="UNVERIFIED" && /^APPROVAL_PIN_/.test(e.reason||"")?"UNVERIFIED_REFERENCE":
+ e.decision==="UNVERIFIED"?"UNVERIFIED_INPUT":null;
+ if(!code)return null;
+ const valid=e.decision!=="UNVERIFIED";
+ return {schema:"bosai.verify.review-note.v0",rule:code,decision:e.decision,reference:valid?e.reference:null,
+ approval_fingerprint:valid?e.approval_sha256:null,proposal_fingerprint:valid?e.proposed_action_sha256:null,
+ differences:valid?e.differences:[],reference_basis:valid?"MATCHES_SUPPLIED_FINGERPRINT":"NO_ACCEPTED_COMPARISON",
+ source_reason:e.reason??null,execution_authorized:false};
+}
+const explanationText={
+fr:{title:"Pourquoi ce verdict ?",basis:"Sur quoi repose la preuve",why:"Pourquoi Verify dit ça",next:"Étape recommandée",limit:"Ce que ça ne prouve pas",replay:"Comment vérifier vous-même",save:"Télécharger la note de revue (JSON)",
+ ok:"Les octets de la référence correspondent à l’empreinte fournie : ",missing:"Aucune comparaison n’a été acceptée. Aucun reçu n’est généré.",
+ limits:"Verify ne contrôle ni l’identité de l’approbateur, ni l’artefact réel, ni l’état du pipeline. Aucune action n’est autorisée.",
+ rerun:"Gardez les deux JSON et le reçu. Relancez la commande verify du guide GitHub avec ces fichiers et l’empreinte de confiance.",
+ rerunBad:"Corrigez la cause du refus, puis relancez la comparaison avec les mêmes fichiers et une empreinte de confiance.",
+ MATCH_NO_AUTHORIZATION:["Aucun écart sur les champs comparés.","Gardez le reçu. Si une exécution est prévue, vérifiez l’autorisation réelle dans votre workflow."],
+ TARGET_CHANGED:["Seule la cible déclarée a changé.","Ne réutilisez pas cette approbation. Si la nouvelle cible est voulue, demandez une nouvelle approbation pour cette version et cette cible."],
+ ACTION_CHANGED:["Un ou plusieurs champs de l’action déclarée ont changé.","Relisez les champs modifiés. Si l’action proposée est voulue, demandez une approbation qui couvre exactement cette action."],
+ UNVERIFIED_REFERENCE:["L’empreinte de la référence manque, a un format invalide ou ne correspond pas au fichier.","Récupérez le fichier et son empreinte auprès du canal de confiance avant de conclure."],
+ UNVERIFIED_INPUT:["Une entrée n’a pas pu être lue ou ne respecte pas le format attendu.","Corrigez le fichier indiqué par le code de refus ; ne traitez pas ce résultat comme un verdict de correspondance."]},
+en:{title:"Why this verdict?",basis:"Evidence used",why:"Why Verify says this",next:"Recommended next step",limit:"What this does not prove",replay:"How to verify it yourself",save:"Download review note (JSON)",
+ ok:"The reference bytes match the supplied fingerprint: ",missing:"No comparison was accepted. No receipt was generated.",
+ limits:"Verify does not check the approver’s identity, the real artifact, or pipeline state. No action is authorized.",
+ rerun:"Keep both JSON files and the receipt. Run the GitHub guide's verify command with those files and the trusted fingerprint.",
+ rerunBad:"Fix the refusal reason, then compare the files again with a trusted fingerprint.",
+ MATCH_NO_AUTHORIZATION:["No difference in the compared fields.","Keep the receipt. If you plan to execute, confirm actual authorization in your workflow."],
+ TARGET_CHANGED:["Only the declared target changed.","Do not reuse this approval. If the new target is intended, request fresh approval for this exact version and target."],
+ ACTION_CHANGED:["One or more declared action fields changed.","Review the changed fields. If the proposal is intended, request approval for that exact action."],
+ UNVERIFIED_REFERENCE:["The reference fingerprint is missing, invalid, or does not match the file.","Retrieve the file and fingerprint from the trusted channel before drawing a conclusion."],
+ UNVERIFIED_INPUT:["An input could not be read or did not match the required format.","Fix the file indicated by the refusal code. Do not treat this as a match verdict."]}};
+function showExplanation(){
+ const n=explainResult(output),t=explanationText[locale];
+ $("explain").hidden=!n;
+ if(!n){$("explain").open=false;return;}
+ const r=t[n.rule];
+ for(const [id,value] of Object.entries({explainTitle:t.title,basisTitle:t.basis,basisValue:n.approval_fingerprint?t.ok+n.approval_fingerprint:t.missing,reasonTitle:t.why,reasonValue:r[0],nextTitle:t.next,nextValue:r[1],limitTitle:t.limit,limitValue:t.limits,replayTitle:t.replay,replayValue:n.approval_fingerprint?t.rerun:t.rerunBad,reviewSave:t.save}))$(id).textContent=value;
+}
+$("reviewSave").addEventListener("click",()=>{const n=explainResult(output);if(!n)return;const u=URL.createObjectURL(new Blob([JSON.stringify(n,null,2)+"\n"],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download="bosai-verify-review-note.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);});
 render();
 </script></html>

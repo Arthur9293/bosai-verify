@@ -20,6 +20,10 @@ From the repository root, run `python3 -B tools/local-ui/verify_local.py`. Open 
 
 Depuis la racine du dépôt, lancez `python3 -B tools/local-ui/verify_local.py` et ouvrez l’adresse locale affichée. Sélectionnez les deux fichiers JSON et saisissez l’empreinte obtenue par un canal de confiance. La comparaison et le reçu restent sur votre machine. Arrêtez le processus avec Ctrl+C.
 
+Open **Why this verdict? / Pourquoi ce verdict ?** after a result. The view names the evidence, the reason and the recommended next human action. You can export a separate JSON review note. It is not the comparison receipt and grants no authorization.
+
+Après un verdict, ouvrez **Pourquoi ce verdict ?** pour voir la preuve, le motif et la prochaine décision humaine recommandée. La note de revue JSON est distincte du reçu : elle n’autorise aucune action.
+
 ## Quick start / Démarrage
 
 Use an existing Python 3 interpreter and open a terminal in this directory. No installation, account, model, key, or network is needed. The included reference hash is for the synthetic example only.
