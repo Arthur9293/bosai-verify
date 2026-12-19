@@ -31,13 +31,17 @@ Après un verdict, ouvrez **Pourquoi ce verdict ?** pour voir la preuve, le moti
 **Five minutes, starting from zero / Cinq minutes en partant de zéro**
 
 1. **Browser only / Navigateur uniquement:** [Try the demo (EN)](https://bosai-verify.a-zeuknguetsa.chatgpt.site/en) · [Essayer la démo (FR)](https://bosai-verify.a-zeuknguetsa.chatgpt.site/). No Git, Python or account required for this path. Ce parcours ne nécessite ni Git, ni Python, ni compte.
-2. **Local / En local:** [Download the audited source ZIP / Télécharger le ZIP source audité](https://github.com/Arthur9293/bosai-verify/archive/5a6d52006dec8ddca1be1a84b6a4a5cb003c491c.zip), extract it, and open a terminal in the extracted folder containing `bosai_verify.py`. Extrayez le ZIP et ouvrez un terminal dans le dossier contenant `bosai_verify.py`. Git is optional: instead, you can clone this same revision. Git est facultatif : vous pouvez aussi cloner cette même révision.
+2. **Local / En local:** [Download the v0.1.0 source ZIP / Télécharger le ZIP source v0.1.0](https://github.com/Arthur9293/bosai-verify/archive/refs/tags/v0.1.0.zip). If you already downloaded the release ZIP, skip the download. Extract it and open a terminal in the folder containing `bosai_verify.py`. Si vous avez déjà téléchargé le ZIP de la version, inutile de le reprendre. Extrayez-le et ouvrez un terminal dans le dossier contenant `bosai_verify.py`.
+
+If you prefer Git / Si vous préférez Git :
 
 ```sh
 git clone https://github.com/Arthur9293/bosai-verify.git
 cd bosai-verify
-git checkout --detach 5a6d52006dec8ddca1be1a84b6a4a5cb003c491c
+git checkout --detach v0.1.0
 ```
+
+The README in the v0.1.0 ZIP is frozen at release time. If it points to an earlier download, skip that step and use the local commands below. This [guide on main](https://github.com/Arthur9293/bosai-verify/blob/main/README.md) is the current copy. Le README dans le ZIP v0.1.0 est figé. S’il indique un téléchargement antérieur, ignorez cette étape et lancez les commandes locales ci-dessous. Le [guide sur main](https://github.com/Arthur9293/bosai-verify/blob/main/README.md) est la version à jour.
 
 With Python 3 available (`python3 --version`), paste this block into Bash or Zsh from the folder above. It needs no package install, account, model, key or network once the source is on disk. Node.js is optional and only needed for the separate explanation parity test below.
 
