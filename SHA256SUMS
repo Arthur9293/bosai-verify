@@ -22,3 +22,4 @@ f28f7d314c0d443350f5f0a09c560edf9a23bdd63d84bffa720ecb5845cb9af7  ./docs/first-r
 25436d1e4483f14f7d72d272c6364cc41f9a50496903a0a3f9cc20510994ada2  ./docs/first-real-use/proposed.json
 57eba2df14a633ee8d99e60c5b1a669fc392bfa504fdf1b72ae2e8a3b9604eba  ./docs/first-real-use/receipt.json
 5dd4f3564af214459be90788f1b987be1cd883136de1737fc0a6de2fdf7ea761  ./.github/ISSUE_TEMPLATE/test-feedback.yml
+7cf474af236ad459700922d96904f2eac020b20aa7800cab983e8148a91de614  ./.github/workflows/verify-read-only.yml

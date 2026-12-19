@@ -1,0 +1,37 @@
+name: Verify regression (read-only)
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the event revision
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Check integrity and run existing regressions
+        run: |
+          sha256sum -c SHA256SUMS
+          python3 -B -m unittest discover -s tests -v
+          python3 -B tools/local-ui/test_local_ui.py
+          node tools/local-ui/test_explanation.cjs
+      - name: Recompute the published real-use receipt
+        run: |
+          receipt=$(python3 -B bosai_verify.py verify \
+            --approved docs/first-real-use/approved.json \
+            --approved-sha256 f28f7d314c0d443350f5f0a09c560edf9a23bdd63d84bffa720ecb5845cb9af7 \
+            --proposed docs/first-real-use/proposed.json \
+            --receipt docs/first-real-use/receipt.json)
+          python3 -c 'import json,sys; result=json.loads(sys.argv[1]); assert result == dict(decision="MATCH", execution_authorized=False, reference="verify-documented-tests-real-use-01", verification="MATCHES_RECOMPUTATION"); print(json.dumps(result, sort_keys=True))' "$receipt"
