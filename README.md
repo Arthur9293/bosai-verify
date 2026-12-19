@@ -122,6 +122,9 @@ Le [workflow GitHub Actions en lecture seule](https://github.com/Arthur9293/bosa
 
 ## Share test feedback / Partager un retour de test
 
+**[Contribute / Contribuer](CONTRIBUTING.md)**: try Verify on Linux, propose a small improvement and get feedback on your pull request. Essayez Verify sur Linux, proposez une petite amélioration et échangez sur votre pull request.
+
+
 [Tell us where you got stuck or what worked / Dites-nous où vous avez hésité ou ce qui a fonctionné](https://github.com/Arthur9293/bosai-verify/issues/new?template=test-feedback.yml). This GitHub issue is public and requires sign-in; keep real files and receipts on your machine. Ce ticket GitHub est public et nécessite une connexion ; gardez les fichiers et reçus réels sur votre machine.
 
 ## What this proves / Limites
