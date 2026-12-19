@@ -1,6 +1,6 @@
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSE
 2c1b7c207c852ce75d01630c512b3eed50d53eb31fd5129d69180b939605e99b  ./NOTICE
-03b6bfd66cc1b887ecedb081f1f129d2ae702e1d85cbc91915e586924dc308d6  ./README.md
+52eb56ff2c46528792b7b7ebe6b7d23a18448d615900efa465da543fec713dfb  ./README.md
 9a29994f91b7b9bd0d5cf13d2da5cfa358af4b7db226338309ddca171d6f379c  ./VERIFY.md
 c27a541adbdf7ab1a716c1134fd08edeba4ca1b798b2bf123e09589d2d6ae5fa  ./bosai_verify.py
 bf06a4cf75ecbb57041f1e75cb63b8ff14779a93b6ea85dace459862a6768228  ./fixtures/DEMO-REFERENCE.sha256
@@ -17,3 +17,7 @@ d1688bcf5f0bf1df628d7a3aa3ed8d8aba04466f411f27d2d8c2165aa1f82812  ./tools/local-
 68b2a73fbcaaaf948f4fce460ce7192a45d31b7603e1d7b7935e6d81897658b7  ./tools/local-ui/test_local_ui.py
 c4c3f1c5b68b64918d5ca99c49ba7f31fa773b67f642a70b0f27dec23ed5c7dc  ./tools/local-ui/verify_local.py
 4c095071996f0b2e25557d06d7b61d8344fa31899f06aa96917f3f3b3589f85d  ./tools/local-ui/test_explanation.cjs
+7c46dfc464f66665fa310375100b7d87bd73c38a03727ee5b0b95b639d8e6e22  ./docs/first-real-use/README.md
+f28f7d314c0d443350f5f0a09c560edf9a23bdd63d84bffa720ecb5845cb9af7  ./docs/first-real-use/approved.json
+25436d1e4483f14f7d72d272c6364cc41f9a50496903a0a3f9cc20510994ada2  ./docs/first-real-use/proposed.json
+57eba2df14a633ee8d99e60c5b1a669fc392bfa504fdf1b72ae2e8a3b9604eba  ./docs/first-real-use/receipt.json

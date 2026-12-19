@@ -11,6 +11,8 @@ Comparez l’action proposée à la référence approuvée, voyez précisément 
 
 - **[Test your own deployment target / Tester un écart sur votre déploiement](docs/own-deployment/README.md)**. Compare a match, a target change, and an altered reference locally. Comparez les trois cas, sans déployer.
 
+- **[See how BOSAI used Verify before a real push / Voir comment BOSAI a utilisé Verify avant un vrai push](docs/first-real-use/README.md)**. Reproduce the actual comparison receipt offline. Rejouez le reçu réel hors ligne.
+
 **Expected / Attendu:** Target mismatch → receipt verified → no action authorized.
 Écart de cible → reçu vérifié → aucune action autorisée.
 
