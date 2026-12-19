@@ -28,32 +28,50 @@ Après un verdict, ouvrez **Pourquoi ce verdict ?** pour voir la preuve, le moti
 
 ## Quick start / Démarrage
 
-Use an existing Python 3 interpreter and open a terminal in this directory. No installation, account, model, key, or network is needed. The included reference hash is for the synthetic example only.
+**Five minutes, starting from zero / Cinq minutes en partant de zéro**
 
-First, make the CLI show the target mismatch and save its receipt. Exit code 2 is expected for this example:
-
-```sh
-PIN=$(awk '{print $1; exit}' fixtures/DEMO-REFERENCE.sha256)
-python3 -B bosai_verify.py compare --approved fixtures/approved.json --approved-sha256 "$PIN" --proposed fixtures/proposed-mismatch.json > receipt.json
-```
-
-Then verify the receipt by recomputing it from the same reference and proposal:
+1. **Browser only / Navigateur uniquement:** [Try the demo (EN)](https://bosai-verify.a-zeuknguetsa.chatgpt.site/en) · [Essayer la démo (FR)](https://bosai-verify.a-zeuknguetsa.chatgpt.site/). No Git, Python or account required for this path. Ce parcours ne nécessite ni Git, ni Python, ni compte.
+2. **Local / En local:** [Download the audited source ZIP / Télécharger le ZIP source audité](https://github.com/Arthur9293/bosai-verify/archive/5a6d52006dec8ddca1be1a84b6a4a5cb003c491c.zip), extract it, and open a terminal in the extracted folder containing `bosai_verify.py`. Extrayez le ZIP et ouvrez un terminal dans le dossier contenant `bosai_verify.py`. Git is optional: instead, you can clone this same revision. Git est facultatif : vous pouvez aussi cloner cette même révision.
 
 ```sh
-python3 -B bosai_verify.py verify --approved fixtures/approved.json --approved-sha256 "$PIN" --proposed fixtures/proposed-mismatch.json --receipt receipt.json
+git clone https://github.com/Arthur9293/bosai-verify.git
+cd bosai-verify
+git checkout --detach 5a6d52006dec8ddca1be1a84b6a4a5cb003c491c
 ```
 
-The expected result is verification success with decision `MISMATCH`, reference `archive-intake-illustration` and `execution_authorized: false`. In the first receipt, the `target` field changes from `validation/box-017` to `live/box-017`. Repeat the two steps with `fixtures/proposed-match.json` in both commands to see `MATCH`. Neither result authorizes execution.
+With Python 3 available (`python3 --version`), paste this block into Bash or Zsh from the folder above. It needs no package install, account, model, key or network once the source is on disk. Node.js is optional and only needed for the separate explanation parity test below.
 
-La première commande indique l’écart de cible et écrit le reçu ; le code de sortie 2 est attendu. La seconde valide les octets du reçu par recalcul, mais son verdict reste `MISMATCH`. Un reçu valide peut attester un écart.
+Si Python 3 est disponible (`python3 --version`), collez ce bloc dans Bash ou Zsh depuis le dossier ci-dessus. Une fois la source téléchargée, aucun paquet, compte, modèle, clé ni réseau n’est nécessaire. Node.js est facultatif et sert uniquement au test de parité des explications ci-dessous.
+
+```sh
+(
+  set -e
+  PIN=$(awk '{print $1; exit}' fixtures/DEMO-REFERENCE.sha256)
+  RECEIPT=$(mktemp "${TMPDIR:-/tmp}/bosai-verify-receipt.XXXXXXXX")
+  rc=0
+  python3 -B bosai_verify.py compare --approved fixtures/approved.json --approved-sha256 "$PIN" --proposed fixtures/proposed-mismatch.json > "$RECEIPT" || rc=$?
+  printf 'compare exit: %s (expected / attendu: 2)\n' "$rc"
+  [ "$rc" -eq 2 ]
+  cat "$RECEIPT"
+  python3 -B bosai_verify.py verify --approved fixtures/approved.json --approved-sha256 "$PIN" --proposed fixtures/proposed-mismatch.json --receipt "$RECEIPT"
+  printf 'receipt / reçu: %s\n' "$RECEIPT"
+)
+```
+
+The first JSON shows `decision: MISMATCH`, reference `archive-intake-illustration`, and the target change from `validation/box-017` to `live/box-017`. The second JSON reports `verification: MATCHES_RECOMPUTATION`, `decision: MISMATCH`, and `execution_authorized: false`. Exit 2 is expected for this comparison and does not skip verification. A valid receipt can describe a mismatch; even `MATCH` is not approval. To try `MATCH`, use `fixtures/proposed-match.json` in both commands: the comparison should exit 0 instead of 2 (also change the expected status in the block).
+
+Le premier JSON affiche `decision: MISMATCH`, la référence `archive-intake-illustration` et le passage de `validation/box-017` à `live/box-017`. Le second affiche `verification: MATCHES_RECOMPUTATION`, `decision: MISMATCH` et `execution_authorized: false`. Le code 2 est attendu pour la comparaison et n’empêche pas la vérification. Un reçu valide peut attester un écart ; même `MATCH` ne vaut pas autorisation. Pour essayer `MATCH`, utilisez `fixtures/proposed-match.json` dans les deux commandes : la comparaison doit sortir avec 0 plutôt que 2 (adaptez aussi le code attendu dans le bloc).
+
+**Next, try your own local files / Ensuite, essayez vos fichiers locaux.** Use the [deployment example](docs/own-deployment/README.md) as a template. Replace the included examples with your own approved/proposed JSON files, and use the exact approved file’s SHA‑256 from a separate trusted source, not the demo fingerprint. Review the differences and make any approval decision separately; Verify is advisory and never deploys. Utilisez l’[exemple de déploiement](docs/own-deployment/README.md) comme modèle. Utilisez vos propres fichiers JSON et l’empreinte SHA‑256 du fichier de référence exact, obtenue par un canal de confiance distinct. Examinez les écarts et prenez toute décision d’approbation séparément : Verify conseille et ne déploie rien.
 
 ### Explain the same verdict / Expliquer le même verdict
 
-Use the same inputs to print the reason and recommended human decision in your language. The separate JSON result contains the same `review_note` as the local browser interface. It does not replace the receipt or grant authorization.
+Recreate the example fingerprint and use the same inputs to print the reason and recommended human decision in your language. The separate JSON result contains the same `review_note` as the local browser interface. It does not replace the receipt or grant authorization.
 
 Avec les mêmes entrées, la commande affiche le motif et la prochaine décision humaine recommandée. Le résultat JSON contient la même note de revue (`review_note`) que l’interface locale. Il ne remplace pas le reçu et ne donne aucune autorisation.
 
 ```sh
+PIN=$(awk '{print $1; exit}' fixtures/DEMO-REFERENCE.sha256)
 python3 -B bosai_verify.py explain --approved fixtures/approved.json --approved-sha256 "$PIN" --proposed fixtures/proposed-mismatch.json --lang fr
 ```
 
