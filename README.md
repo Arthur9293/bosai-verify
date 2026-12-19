@@ -45,11 +45,23 @@ The expected result is verification success with decision `MISMATCH`, reference 
 
 La première commande indique l’écart de cible et écrit le reçu ; le code de sortie 2 est attendu. La seconde valide les octets du reçu par recalcul, mais son verdict reste `MISMATCH`. Un reçu valide peut attester un écart.
 
+### Explain the same verdict / Expliquer le même verdict
+
+Use the same inputs to print the reason and recommended human decision in your language. The separate JSON result contains the same `review_note` as the local browser interface. It does not replace the receipt or grant authorization.
+
+Avec les mêmes entrées, la commande affiche le motif et la prochaine décision humaine recommandée. Le résultat JSON contient la même note de revue (`review_note`) que l’interface locale. Il ne remplace pas le reçu et ne donne aucune autorisation.
+
+```sh
+python3 -B bosai_verify.py explain --approved fixtures/approved.json --approved-sha256 "$PIN" --proposed fixtures/proposed-mismatch.json --lang fr
+```
+
+With this example, expect `TARGET_CHANGED` and exit code 2. Verify recommends not reusing the reference approval and asking for fresh approval if the new target is intended. Use `--lang en` for English.
+
 ## Exit codes / Codes de sortie
 
 | Command | 0 | 2 | 3 |
 | --- | --- | --- | --- |
-| compare | MATCH | MISMATCH | UNVERIFIED |
+| compare / explain | MATCH | MISMATCH | UNVERIFIED |
 | verify | Receipt reproduced; inspect the decision | Invalid CLI arguments | UNVERIFIED |
 
 Invalid arguments use the interpreter’s argparse convention (exit 2) and produce no receipt.

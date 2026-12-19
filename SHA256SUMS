@@ -1,8 +1,8 @@
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSE
 2c1b7c207c852ce75d01630c512b3eed50d53eb31fd5129d69180b939605e99b  ./NOTICE
-95a942a99a3341729d8b7a5e8569ca23adc1c2e6416968cf463f853fbf870ed8  ./README.md
+b0c9837f946c85520e6863aad9af0f525a5ad83d9dbb96c789d4381e78faea42  ./README.md
 9a29994f91b7b9bd0d5cf13d2da5cfa358af4b7db226338309ddca171d6f379c  ./VERIFY.md
-3860865e835e9489e2ce8a62e89ea6d46121dab4bc4dfb81435fc7bea417edf0  ./bosai_verify.py
+c27a541adbdf7ab1a716c1134fd08edeba4ca1b798b2bf123e09589d2d6ae5fa  ./bosai_verify.py
 bf06a4cf75ecbb57041f1e75cb63b8ff14779a93b6ea85dace459862a6768228  ./fixtures/DEMO-REFERENCE.sha256
 2b95dbb64c6fb425ffffcb7cebf025ff7fc9ddb717510413be8929cecb23a9b4  ./fixtures/approved.json
 32ab830c791890e39c11551f8d834b0eca9117d93abae8c0daefff2725492509  ./fixtures/proposed-match.json
@@ -16,4 +16,4 @@ ad1787699c3f9482c5caa8f31bba6bbb308f8bb232490b6da39b41ca67a3ef78  ./docs/own-dep
 d1688bcf5f0bf1df628d7a3aa3ed8d8aba04466f411f27d2d8c2165aa1f82812  ./tools/local-ui/index.html
 68b2a73fbcaaaf948f4fce460ce7192a45d31b7603e1d7b7935e6d81897658b7  ./tools/local-ui/test_local_ui.py
 c4c3f1c5b68b64918d5ca99c49ba7f31fa773b67f642a70b0f27dec23ed5c7dc  ./tools/local-ui/verify_local.py
-61cefe7b57ffef83af53a4e4042085badcb564f2d451335b2332c70a5eec2ed5  ./tools/local-ui/test_explanation.cjs
+4c095071996f0b2e25557d06d7b61d8344fa31899f06aa96917f3f3b3589f85d  ./tools/local-ui/test_explanation.cjs
